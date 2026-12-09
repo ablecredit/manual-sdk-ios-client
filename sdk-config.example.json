@@ -1,0 +1,10 @@
+{
+  "configurations": [
+    {
+      "name": "Staging",
+      "baseUrl": "https://your-host.example.com",
+      "sdkKey": "YOUR_SDK_KEY",
+      "userId": "field.agent@example.com"
+    }
+  ]
+}

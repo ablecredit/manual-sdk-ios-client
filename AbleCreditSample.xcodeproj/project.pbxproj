@@ -1,0 +1,245 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AC0000000000000000000B01 /* AbleCredit in Frameworks */ = {isa = PBXBuildFile; productRef = AC0000000000000000000D01 /* AbleCredit */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		AC0000000000000000000F01 /* AbleCreditSample.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AbleCreditSample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AC0000000000000000000F02 /* Sample.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Sample.xcconfig; sourceTree = "<group>"; };
+		AC0000000000000000000F03 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		AC0000000000000000000401 /* AbleCreditSample */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AbleCreditSample;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		AC0000000000000000000202 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC0000000000000000000B01 /* AbleCredit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		AC0000000000000000000A01 = {
+			isa = PBXGroup;
+			children = (
+				AC0000000000000000000401 /* AbleCreditSample */,
+				AC0000000000000000000A02 /* Config */,
+				AC0000000000000000000A03 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000A02 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				AC0000000000000000000F02 /* Sample.xcconfig */,
+				AC0000000000000000000F03 /* Info.plist */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		AC0000000000000000000A03 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				AC0000000000000000000F01 /* AbleCreditSample.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		AC0000000000000000000501 /* AbleCreditSample */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AC0000000000000000000102 /* Build configuration list for PBXNativeTarget "AbleCreditSample" */;
+			buildPhases = (
+				AC0000000000000000000201 /* Sources */,
+				AC0000000000000000000202 /* Frameworks */,
+				AC0000000000000000000203 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AC0000000000000000000401 /* AbleCreditSample */,
+			);
+			name = AbleCreditSample;
+			packageProductDependencies = (
+				AC0000000000000000000D01 /* AbleCredit */,
+			);
+			productName = AbleCreditSample;
+			productReference = AC0000000000000000000F01 /* AbleCreditSample.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		AC0000000000000000000301 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = AC0000000000000000000101 /* Build configuration list for PBXProject "AbleCreditSample" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AC0000000000000000000A01;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				AC0000000000000000000E01 /* SDK package */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = AC0000000000000000000A03 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AC0000000000000000000501 /* AbleCreditSample */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		AC0000000000000000000203 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		AC0000000000000000000201 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AC0000000000000000000C01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		AC0000000000000000000C02 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		AC0000000000000000000C03 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AC0000000000000000000F02 /* Sample.xcconfig */;
+			buildSettings = {
+			};
+			name = Debug;
+		};
+		AC0000000000000000000C04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = AC0000000000000000000F02 /* Sample.xcconfig */;
+			buildSettings = {
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AC0000000000000000000101 /* Build configuration list for PBXProject "AbleCreditSample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC0000000000000000000C01 /* Debug */,
+				AC0000000000000000000C02 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AC0000000000000000000102 /* Build configuration list for PBXNativeTarget "AbleCreditSample" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AC0000000000000000000C03 /* Debug */,
+				AC0000000000000000000C04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		AC0000000000000000000E01 /* SDK package */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/ablecredit/ablecredit-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 0.0.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		AC0000000000000000000D01 /* AbleCredit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = AC0000000000000000000E01 /* SDK package */;
+			productName = AbleCredit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = AC0000000000000000000301 /* Project object */;
+}

@@ -1,0 +1,16 @@
+# Xcode
+xcuserdata/
+DerivedData/
+build/
+*.xcscmblueprint
+*.xccheckout
+.swiftpm/
+**/xcshareddata/swiftpm/Package.resolved.local
+
+# Per-developer config, never commit
+Config/Signing.local.xcconfig
+sdk-config.json
+sdk-config.local.json
+
+# macOS
+.DS_Store

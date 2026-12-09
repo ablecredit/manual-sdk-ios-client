@@ -1,0 +1,35 @@
+// Build settings for the sample app target.
+// Signing is per developer: copy Signing.local.xcconfig.example to Signing.local.xcconfig
+// (git-ignored) and set your team. Without it, Xcode asks for a team when you run on a device.
+
+PRODUCT_NAME = AbleCreditSample
+SAMPLE_BUNDLE_ID = com.ablecredit.sdk.sample
+PRODUCT_BUNDLE_IDENTIFIER = $(SAMPLE_BUNDLE_ID)
+MARKETING_VERSION = 1.0
+CURRENT_PROJECT_VERSION = 1
+
+IPHONEOS_DEPLOYMENT_TARGET = 15.0
+TARGETED_DEVICE_FAMILY = 1
+SWIFT_VERSION = 5.0
+CODE_SIGN_STYLE = Automatic
+ENABLE_PREVIEWS = YES
+LD_RUNPATH_SEARCH_PATHS = $(inherited) @executable_path/Frameworks
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor
+
+// Info.plist: generated keys merged with Config/Info.plist (background modes).
+INFOPLIST_FILE = Config/Info.plist
+GENERATE_INFOPLIST_FILE = YES
+INFOPLIST_KEY_CFBundleDisplayName = AbleCredit Sample
+INFOPLIST_KEY_UILaunchScreen_Generation = YES
+INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES
+INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait
+INFOPLIST_KEY_NSCameraUsageDescription = Take photos of the business during the field visit.
+INFOPLIST_KEY_NSMicrophoneUsageDescription = Record the conversation during the field visit.
+INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = Tag photos and recordings with the visit location.
+
+// Developer convenience: AbleCreditSample/sdk-config.local.json (git-ignored) prefills the
+// configure screen in Debug builds. Never bundled in Release.
+EXCLUDED_SOURCE_FILE_NAMES[config=Release] = sdk-config.local.json
+
+#include? "Signing.local.xcconfig"

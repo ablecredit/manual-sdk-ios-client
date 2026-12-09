@@ -1,0 +1,15 @@
+{
+  "originHash" : "1161c2ca0b2de4695de19ac75a63d0b48a36896e3d8c7b17388edbb566d32796",
+  "pins" : [
+    {
+      "identity" : "ablecredit-ios-sdk",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ablecredit/ablecredit-ios-sdk",
+      "state" : {
+        "revision" : "d35913a22b363639e344da9b29aeb3b8f37b1533",
+        "version" : "0.0.1"
+      }
+    }
+  ],
+  "version" : 3
+}

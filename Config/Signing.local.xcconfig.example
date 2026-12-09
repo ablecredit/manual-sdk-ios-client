@@ -1,0 +1,6 @@
+// Copy to Signing.local.xcconfig (git-ignored) and fill in.
+// Team ID: Xcode > Settings > Accounts > your team, or developer.apple.com > Membership.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+
+// Optional: a bundle id your team can register, if the default is taken.
+// SAMPLE_BUNDLE_ID = com.yourcompany.ablecredit.sample
