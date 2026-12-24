@@ -59,8 +59,9 @@ final class CreateLoanModel: ObservableObject {
     @Published var reference: String
     @Published var product: String
     @Published var businessModel = ""
-    @Published var userName = ""
-    @Published var branchName = ""
+    // Prefilled like the Android sample: the server rejects an empty branch.name with a 400.
+    @Published var userName = "Rahul Sharma"
+    @Published var branchName = "Andheri West Branch"
     @Published var products = CustomItems.products
     @Published var personas: [String] = []
     @Published var personasLoading = true
