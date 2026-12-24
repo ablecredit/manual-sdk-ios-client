@@ -16,5 +16,8 @@
 		<string>Rubik-SemiBold.ttf</string>
 		<string>Rubik-Bold.ttf</string>
 	</array>
+	<!-- Only standard HTTPS is used, so no export-compliance question on every App Store Connect upload. -->
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
