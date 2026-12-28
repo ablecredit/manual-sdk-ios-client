@@ -13,6 +13,7 @@ struct PhotoRow: Identifiable {
     var thumbnail: UIImage?
 
     var isPending: Bool { status == "Captured" || status.hasPrefix("Failed") }
+    var isBusy: Bool { ["Saving…", "Processing…", "Queued"].contains(status) || status.hasPrefix("Uploading") }
     var isUploaded: Bool { status.hasPrefix("Uploaded") || serverOnly }
 }
 
@@ -104,7 +105,16 @@ final class CorePhotoModel: ObservableObject {
             Toast.show("Photo capture cancelled")
             return
         }
-        rows.append(PhotoRow(fileURL: url, tag: tag, status: "Captured", thumbnail: Self.thumbnail(url)))
+        // Saved with the SDK straight away, without uploading, so it is still listed after leaving
+        // the screen. A case holds one photo per tag, so a retake replaces the earlier row.
+        if rows.contains(where: { $0.tag == tag && $0.isBusy }) {
+            Toast.show("A photo for this tag is still being processed — try again once it finishes", long: true)
+            return
+        }
+        rows.removeAll { $0.tag == tag }
+        let row = PhotoRow(fileURL: url, tag: tag, status: "Captured", thumbnail: Self.thumbnail(url))
+        rows.append(row)
+        process(row, uploadNow: false)
     }
 
     // MARK: Process
@@ -112,23 +122,31 @@ final class CorePhotoModel: ObservableObject {
     func processPending() {
         let pending = rows.filter(\.isPending)
         guard !pending.isEmpty else { Toast.show("No pending photos to process"); return }
-        pending.forEach(process)
+        pending.forEach { process($0) }
     }
 
-    func process(_ row: PhotoRow) {
+    /// `uploadNow` false only saves the photo, leaving it pending.
+    func process(_ row: PhotoRow, uploadNow: Bool = true) {
         guard let file = row.fileURL else { return }
-        update(row.id) { $0.status = "Processing…" }
-        let relay = PhotoRelay(model: self, rowId: row.id)
+        // A saved photo is already compressed and location-stamped; doing it again would degrade
+        // the image and replace the capture location with the current one.
+        let saved = row.requestId != nil
+        update(row.id) { $0.status = uploadNow ? "Processing…" : "Saving…" }
+        let relay = PhotoRelay(model: self, rowId: row.id, uploadNow: uploadNow)
         listeners[row.id] = relay
         let request = AbleCreditPhotoRequest(
             applicationId: applicationId, sectionName: sectionName, tag: row.tag, photo: file,
             location: .init(latitude: nil, longitude: nil, source: .sdk),
-            compression: .init(preset: .medium, quality: 85),
-            upload: .init(uploadImmediately: true, retryCount: 3))
+            compression: .init(preset: saved ? .none : .medium, quality: 85),
+            metadata: .init(embedLocationInExif: !saved),
+            upload: .init(uploadImmediately: uploadNow, retryCount: 3))
         AbleCreditCore.shared.processPhoto(request, listener: relay)
     }
 
-    func queued(_ rowId: UUID, requestId: String) { update(rowId) { $0.requestId = requestId; $0.status = "Queued" } }
+    func queued(_ rowId: UUID, requestId: String, uploading: Bool) {
+        update(rowId) { $0.requestId = requestId; $0.status = uploading ? "Queued" : "Captured" }
+        if !uploading { listeners[rowId] = nil }
+    }
     func started(_ rowId: UUID) { update(rowId) { $0.status = "Uploading…" } }
     func progress(_ rowId: UUID, _ value: Int) { update(rowId) { $0.status = "Uploading… \(value)%" } }
 
@@ -137,7 +155,7 @@ final class CorePhotoModel: ObservableObject {
         listeners[rowId] = nil
     }
 
-    func failed(_ rowId: UUID, _ error: AbleCreditPhotoError) {
+    func failed(_ rowId: UUID, _ error: AbleCreditPhotoError, uploadNow: Bool) {
         listeners[rowId] = nil
         switch error.code {
         case .locationDisabled:
@@ -149,7 +167,7 @@ final class CorePhotoModel: ObservableObject {
             Task {
                 await PermissionRequester.requestLocation()
                 if let row = rows.first(where: { $0.id == rowId }), AbleCreditCore.shared.checkCameraCapturePermissions() == nil {
-                    process(row)
+                    process(row, uploadNow: uploadNow)
                 }
             }
         default:
@@ -199,15 +217,16 @@ final class CorePhotoModel: ObservableObject {
 private final class PhotoRelay: AbleCreditPhotoListener {
     weak var model: CorePhotoModel?
     let rowId: UUID
-    init(model: CorePhotoModel, rowId: UUID) { self.model = model; self.rowId = rowId }
+    let uploadNow: Bool
+    init(model: CorePhotoModel, rowId: UUID, uploadNow: Bool) { self.model = model; self.rowId = rowId; self.uploadNow = uploadNow }
 
-    func onQueued(requestId: String) { Task { @MainActor in model?.queued(rowId, requestId: requestId) } }
+    func onQueued(requestId: String) { Task { @MainActor in model?.queued(rowId, requestId: requestId, uploading: uploadNow) } }
     func onStarted(requestId: String) { Task { @MainActor in model?.started(rowId) } }
     func onProgress(requestId: String, progress: Int) { Task { @MainActor in model?.progress(rowId, progress) } }
     func onCompleted(requestId: String, response: AbleCreditUploadResponse) {
         Task { @MainActor in model?.completed(rowId, serverFileId: response.serverFileId) }
     }
-    func onFailed(requestId: String?, error: AbleCreditPhotoError) { Task { @MainActor in model?.failed(rowId, error) } }
+    func onFailed(requestId: String?, error: AbleCreditPhotoError) { Task { @MainActor in model?.failed(rowId, error, uploadNow: uploadNow) } }
 }
 
 /// `CoreOnlyPhotoSectionActivity`: tag buttons, system camera, process and upload per photo.
@@ -265,7 +284,7 @@ struct CoreOnlyPhotoSectionView: View {
 
     private func photoCard(_ row: PhotoRow) -> some View {
         let downloading = row.serverOnly && row.status == "Downloading…"
-        let spinner = downloading || row.status == "Processing…" || row.status == "Queued" || row.status.hasPrefix("Uploading")
+        let spinner = downloading || row.isBusy
         var action: (String, () -> Void)?
         if row.serverOnly && !downloading {
             action = ("Download", { model.download(row) })
