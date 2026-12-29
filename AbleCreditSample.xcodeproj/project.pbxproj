@@ -108,7 +108,7 @@
 			mainGroup = AC0000000000000000000A01;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				AC0000000000000000000E01 /* SDK package */,
+				AC0000000000000000000E01 /* XCRemoteSwiftPackageReference "ablecredit-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = AC0000000000000000000A03 /* Products */;
@@ -223,12 +223,12 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		AC0000000000000000000E01 /* SDK package */ = {
+		AC0000000000000000000E01 /* XCRemoteSwiftPackageReference "ablecredit-ios-sdk" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/ablecredit/ablecredit-ios-sdk";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 0.0.3;
+				minimumVersion = 0.0.4;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
@@ -236,7 +236,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		AC0000000000000000000D01 /* AbleCredit */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = AC0000000000000000000E01 /* SDK package */;
+			package = AC0000000000000000000E01 /* XCRemoteSwiftPackageReference "ablecredit-ios-sdk" */;
 			productName = AbleCredit;
 		};
 /* End XCSwiftPackageProductDependency section */

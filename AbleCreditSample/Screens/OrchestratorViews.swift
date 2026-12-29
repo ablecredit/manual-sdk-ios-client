@@ -108,7 +108,8 @@ final class OrchestratorModel: ObservableObject {
 
     func generateReport(_ item: CaseItem) {
         generating.insert(item.applicationId)
-        CaseActions.generateReport(item) { [weak self] _ in
+        // The create case + photos flow records no audio, so its report must not require any.
+        CaseActions.generateReport(item, keepAudioValidation: scenario != .orchestratorCreatePhotos) { [weak self] _ in
             self?.generating.remove(item.applicationId)
             self?.reload()
         }

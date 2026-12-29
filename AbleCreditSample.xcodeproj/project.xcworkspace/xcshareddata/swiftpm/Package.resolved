@@ -6,8 +6,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ablecredit/ablecredit-ios-sdk",
       "state" : {
-        "revision" : "1b7f47a087f2aa2858388a892ef540862250ebd2",
-        "version" : "0.0.3"
+        "revision" : "fb1356e97e09a17fa4bbf0095ea14ddfb218a077",
+        "version" : "0.0.4"
       }
     }
   ],

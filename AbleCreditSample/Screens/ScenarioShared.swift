@@ -80,10 +80,11 @@ enum CaseActions {
 
     /// Row "Generate report": marks the case once the request is accepted.
     @MainActor
-    static func generateReport(_ item: CaseItem, done: @escaping (Bool) -> Void) {
+    static func generateReport(_ item: CaseItem, keepAudioValidation: Bool = true, done: @escaping (Bool) -> Void) {
         Task {
             do {
-                try await AbleCreditCore.shared.requestReportGeneration(caseApplicationId: item.applicationId)
+                try await AbleCreditCore.shared.requestReportGeneration(caseApplicationId: item.applicationId,
+                                                                        keepAudioValidation: keepAudioValidation)
                 var updated = CaseRepository.latest(item.applicationId) ?? item
                 updated.reportGenerated = true
                 CaseRepository.saveOrUpdate(updated)
